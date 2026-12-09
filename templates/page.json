@@ -21,6 +21,9 @@
       "block_order": [
         "page-content"
       ],
+      "custom_css": [
+        ".section, .gradient {background-image: url('https://cdn.shopify.com/s/files/1/0738/8050/2441/files/Name-the-Team-Background.jpg?v=1796838011'); background-size: cover; background-position: center; background-repeat: no-repeat;}"
+      ],
       "settings": {
         "content_direction": "column",
         "gap": 32,
