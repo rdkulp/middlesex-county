@@ -9,29 +9,6 @@
  */
 {
   "sections": {
-    "main": {
-      "type": "main-page",
-      "blocks": {
-        "page-content": {
-          "type": "page-content",
-          "settings": {},
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "page-content"
-      ],
-      "custom_css": [
-        ".section, .gradient {background-image: url('https://cdn.shopify.com/s/files/1/0738/8050/2441/files/Name-the-Team-Background.jpg?v=1796838011'); background-size: cover; background-position: center; background-repeat: no-repeat;}"
-      ],
-      "settings": {
-        "content_direction": "column",
-        "gap": 32,
-        "color_scheme": "",
-        "padding-block-start": 40,
-        "padding-block-end": 80
-      }
-    },
     "layered_slideshow_f7bPeU": {
       "type": "layered-slideshow",
       "blocks": {
@@ -46,7 +23,7 @@
             "horizontal_alignment": "flex-start",
             "vertical_alignment": "center",
             "align_baseline": false,
-            "horizontal_alignment_flex_direction_column": "flex-start",
+            "horizontal_alignment_flex_direction_column": "center",
             "vertical_alignment_flex_direction_column": "flex-start",
             "gap": 12,
             "inherit_color_scheme": true,
@@ -245,10 +222,70 @@
         "padding-block-start": 40,
         "padding-block-end": 40
       }
+    },
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "page-content": {
+          "type": "page-content",
+          "settings": {},
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "page-content"
+      ],
+      "custom_css": [
+        ".section,.gradient {background-image: url(\"https://cdn.shopify.com/s/files/1/0738/8050/2441/files/Name-the-Team-Background.jpg?v=1796838011\"); background-size: cover; background-position: center; background-repeat: no-repeat;}"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "color_scheme": "",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "hero_LidKCN": {
+      "type": "hero",
+      "name": "t:names.hero",
+      "settings": {
+        "animates_in": false,
+        "media_type_1": "image",
+        "media_type_2": "image",
+        "image_2": "shopify://shop_images/NJ-Name-the-Club-16x9.jpg",
+        "stack_media_on_mobile": false,
+        "custom_mobile_media": false,
+        "media_type_1_mobile": "image",
+        "media_type_2_mobile": "image",
+        "link": "",
+        "open_in_new_tab": false,
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 16,
+        "section_width": "page-width",
+        "section_height": "large",
+        "section_height_custom": 50,
+        "color_scheme": "scheme-5",
+        "toggle_overlay": true,
+        "overlay_color": "#00000026",
+        "overlay_style": "gradient",
+        "gradient_direction": "to top",
+        "blurred_reflection": false,
+        "reflection_opacity": 75,
+        "padding-block-start": 40,
+        "padding-block-end": 40
+      }
     }
   },
   "order": [
-    "main",
-    "layered_slideshow_f7bPeU"
+    "hero_LidKCN",
+    "layered_slideshow_f7bPeU",
+    "main"
   ]
 }
