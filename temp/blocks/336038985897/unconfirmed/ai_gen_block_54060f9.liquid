@@ -1,6 +1,286 @@
+{% doc %}
+  @prompt
+    Create a layered image slideshow block for the Name the Club page, styled to match the existing theme. Give each slide a portrait image frame with a default aspect ratio of 4:6 (2:3), meaning 4 units wide and 6 tall, on desktop and mobile. Include an editable custom image aspect-ratio control and image pickers for each slide. Keep images proportional without stretching, with a choice between fitting the full image and cropping to fill the frame. Preserve a layered slideshow presentation and responsive sizing.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-layered-slideshow-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    margin-inline: auto;
+    color: #202020;
+  }
+
+  .ai-layered-slideshow-{{ ai_gen_id }}__stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: {{ block.settings.frame_width }} / {{ block.settings.frame_height }};
+    overflow: hidden;
+    background: #eeeeee;
+    border-radius: 0;
+  }
+
+  .ai-layered-slideshow-{{ ai_gen_id }}__slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 0;
+  }
+
+  .ai-layered-slideshow-{{ ai_gen_id }}__slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+  }
+
+  .ai-layered-slideshow-{{ ai_gen_id }}__slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: {{ block.settings.image_fit }};
+  }
+
+  .ai-layered-slideshow-{{ ai_gen_id }}__placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #eeeeee;
+  }
+
+  .ai-layered-slideshow-{{ ai_gen_id }}__placeholder svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    color: #6453a7;
+  }
+
+  .ai-layered-slideshow-{{ ai_gen_id }}__empty {
+    position: absolute;
+    bottom: 16px;
+    left: 12px;
+    right: 12px;
+    margin: 0;
+    text-align: center;
+    color: #202020;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .ai-layered-slideshow-{{ ai_gen_id }}__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 14px;
+    color: #202020;
+    font-family: inherit;
+  }
+
+  .ai-layered-slideshow-{{ ai_gen_id }}__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .ai-layered-slideshow-{{ ai_gen_id }}__button:hover {
+    background: #202020;
+    color: #eeeeee;
+  }
+
+  .ai-layered-slideshow-{{ ai_gen_id }}__button:focus-visible {
+    outline: 2px solid #6453a7;
+    outline-offset: 3px;
+  }
+
+  .ai-layered-slideshow-{{ ai_gen_id }}__button svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .ai-layered-slideshow-{{ ai_gen_id }}__count {
+    min-width: 4ch;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 749px) {
+    .ai-layered-slideshow-{{ ai_gen_id }} {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ai-layered-slideshow-{{ ai_gen_id }}__slide {
+      scroll-behavior: auto;
+    }
+  }
+{% endstyle %}
+
+<layered-slideshow-{{ ai_gen_id }} class="ai-layered-slideshow-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-layered-slideshow-{{ ai_gen_id }}__stage" aria-live="polite">
+    {% assign slide_count = 0 %}
+    {% for i in (1..5) %}
+      {% assign image_key = 'slide_image_' | append: i %}
+      {% assign slide_image = block.settings[image_key] %}
+      {% if slide_image != blank %}
+        {% assign slide_count = slide_count | plus: 1 %}
+        <div class="ai-layered-slideshow-{{ ai_gen_id }}__slide{% if slide_count == 1 %} is-active{% endif %}" data-slide role="group" aria-label="Slide {{ slide_count }}">
+          <img src="{{ slide_image | image_url: width: 1800 }}" alt="{{ slide_image.alt | escape }}" loading="lazy" width="{{ slide_image.width }}" height="{{ slide_image.height }}">
+        </div>
+      {% endif %}
+    {% endfor %}
+    {% if slide_count == 0 %}
+      <div class="ai-layered-slideshow-{{ ai_gen_id }}__slide is-active" data-slide role="group" aria-label="Slide 1">
+        <div class="ai-layered-slideshow-{{ ai_gen_id }}__placeholder">
+          {{ 'image' | placeholder_svg_tag }}
+          <p class="ai-layered-slideshow-{{ ai_gen_id }}__empty">Add images for your slideshow</p>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+  {% if slide_count > 1 %}
+    <div class="ai-layered-slideshow-{{ ai_gen_id }}__controls" aria-label="Slideshow controls">
+      <button class="ai-layered-slideshow-{{ ai_gen_id }}__button" type="button" data-previous aria-label="Previous slide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <span class="ai-layered-slideshow-{{ ai_gen_id }}__count" data-count aria-live="polite">1 / {{ slide_count }}</span>
+      <button class="ai-layered-slideshow-{{ ai_gen_id }}__button" type="button" data-next aria-label="Next slide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+  {% endif %}
+</layered-slideshow-{{ ai_gen_id }}>
+
+<script>
+  (() => {
+    const elementName = 'layered-slideshow-{{ ai_gen_id }}';
+    if (!customElements.get(elementName)) {
+      customElements.define(elementName, class extends HTMLElement {
+        connectedCallback() {
+          this.slides = Array.from(this.querySelectorAll('[data-slide]'));
+          this.count = this.querySelector('[data-count]');
+          this.index = 0;
+          const previous = this.querySelector('[data-previous]');
+          const next = this.querySelector('[data-next]');
+          if (previous) previous.addEventListener('click', () => this.show(this.index - 1));
+          if (next) next.addEventListener('click', () => this.show(this.index + 1));
+        }
+        show(index) {
+          if (!this.slides.length) return;
+          this.index = (index + this.slides.length) % this.slides.length;
+          this.slides.forEach((slide, slideIndex) => {
+            const active = slideIndex === this.index;
+            slide.classList.toggle('is-active', active);
+            slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+          });
+          if (this.count) this.count.textContent = `${this.index + 1} / ${this.slides.length}`;
+        }
+      });
+    }
+  })();
+</script>
+
 {% schema %}
- {
-   "name": "AI_Block",
-   "tag": "shopify-ai-generated-block"
- }
+{
+  "name": "Layered image slideshow",
+  "tag": null,
+  "class": "layered-image-slideshow-block",
+  "settings": [
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "Frame"
+    },
+    {
+      "type": "range",
+      "id": "frame_width",
+      "label": "Aspect ratio width",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "frame_height",
+      "label": "Aspect ratio height",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Image display",
+      "options": [
+        { "value": "contain", "label": "Fit full image" },
+        { "value": "cover", "label": "Crop to fill" }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "header",
+      "content": "Slides"
+    },
+    {
+      "type": "image_picker",
+      "id": "slide_image_1",
+      "label": "Slide 1 image"
+    },
+    {
+      "type": "image_picker",
+      "id": "slide_image_2",
+      "label": "Slide 2 image"
+    },
+    {
+      "type": "image_picker",
+      "id": "slide_image_3",
+      "label": "Slide 3 image"
+    },
+    {
+      "type": "image_picker",
+      "id": "slide_image_4",
+      "label": "Slide 4 image"
+    },
+    {
+      "type": "image_picker",
+      "id": "slide_image_5",
+      "label": "Slide 5 image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Layered image slideshow"
+    }
+  ]
+}
 {% endschema %}
