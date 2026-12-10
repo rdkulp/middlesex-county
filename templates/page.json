@@ -16,7 +16,7 @@
         "animates_in": false,
         "media_type_1": "image",
         "media_type_2": "image",
-        "image_2": "shopify://shop_images/NJ-Name-the-Club-16x9.jpg",
+        "image_2": "shopify://shop_images/NJ_Name_the_Team_Shopify_Header.png",
         "stack_media_on_mobile": false,
         "custom_mobile_media": false,
         "media_type_1_mobile": "image",
@@ -52,7 +52,7 @@
           "type": "_layered-slide",
           "settings": {
             "media_type_1": "image",
-            "image_1": "shopify://shop_images/Name_the_Team_-_Athletic_-_Scroll.png",
+            "image_1": "shopify://shop_images/Square_AFC.png",
             "animates_in": false,
             "content_direction": "column",
             "vertical_on_mobile": true,
