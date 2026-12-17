@@ -45,20 +45,6 @@
         "padding-block-end": 40
       }
     },
-    "layered_slideshow_f7bPeU": {
-      "type": "layered-slideshow",
-      "name": "t:names.layered_slideshow",
-      "settings": {
-        "section_width": "page-width",
-        "height": "medium",
-        "corner_radius": 0,
-        "border_width": 1,
-        "drop_shadow": false,
-        "color_scheme": "",
-        "padding-block-start": 40,
-        "padding-block-end": 40
-      }
-    },
     "main": {
       "type": "main-page",
       "blocks": {
@@ -85,7 +71,6 @@
   },
   "order": [
     "hero_LidKCN",
-    "layered_slideshow_f7bPeU",
     "main"
   ]
 }
