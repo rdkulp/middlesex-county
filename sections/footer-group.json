@@ -381,14 +381,6 @@
           },
           "blocks": {}
         },
-        "policy_list": {
-          "type": "footer-policy-list",
-          "settings": {
-            "font_size": "0.75rem",
-            "case": "none"
-          },
-          "blocks": {}
-        },
         "social_icons": {
           "type": "social-links",
           "settings": {
@@ -411,7 +403,6 @@
       },
       "block_order": [
         "copyright",
-        "policy_list",
         "social_icons"
       ],
       "settings": {
